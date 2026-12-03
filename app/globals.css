@@ -72,6 +72,9 @@ body {
 .login-links {
   @apply inline-flex items-center justify-center rounded-lg border border-line bg-card px-3 py-2 text-sm font-medium text-foreground hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-4;
 }
+.logout-button {
+  @apply inline-flex cursor-pointer items-center gap-2 rounded-lg border border-accent-soft bg-accent-soft px-4 py-2 text-sm font-medium text-accent transition hover:border-accent hover:bg-accent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+}
 
 .register-links {
   @apply inline-flex items-center justify-center rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-4;

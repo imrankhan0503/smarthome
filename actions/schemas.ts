@@ -6,3 +6,8 @@ export const signUpSchemas = z.object({
     email: z.email("Enter correct email"),
     password: z.string().min(6, "Password must be at least six characters")
 })
+
+export const logInSchemas = z.object({
+    email: z.email("Enter correct email"),
+    password: z.string().min(6, "Password must be at least six characters")
+})

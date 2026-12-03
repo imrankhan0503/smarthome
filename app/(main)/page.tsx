@@ -1,13 +1,25 @@
 import Image from "next/image";
 import { CloudSun, Thermometer } from "lucide-react";
+import { createClient } from "@/lib/supabase/serverClient";
 
-export default function Home() {
+export default async function Home() {
+
+  const supabase = await createClient()
+   
+    const {data: {user}} = await supabase.auth.getUser()
+
+      let username: string | null = null
+
+      if(user) {
+        const {data: profile} = await supabase.from("profiles").select().eq("id",user.id).single()
+        username = profile?.username ?? null
+      }
   return (
     <div className="page">
       <section className="welcome-banner" aria-labelledby="welcome-title">
         <div className="space-y-3">
           <h1 id="welcome-title" className="welcome-title">
-            Hello, welcome home!
+           {user ? `Hello, ${username}!` : "Hello, welcome home!"}
           </h1>
           <p className="max-w-sm text-sm">
             Control and monitor your smart home from one place.
