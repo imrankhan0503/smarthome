@@ -1,26 +1,242 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Reset inside Tailwind's base layer, so Tailwind margin classes (mt-6, space-y-4...) still work */
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+  }
 }
 
+/* SmartHome colour theme */
+:root {
+  --background: #f4f4f8;
+  --foreground: #1f1d2b;
+  --card: #ffffff;
+  --accent: #7c3aed;
+  --accent-soft: #ede9fe;
+  --muted: #6b6880;
+  --line: #e6e3f0;
+  --banner: #fdebc8;
+  --banner-strong: #fbd38d;
+  --banner-text: #9a3412;
+  --danger: #dc2626;
+}
+
+/* Makes the colours available as Tailwind classes, e.g. bg-card, text-accent */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-banner: var(--banner);
+  --color-banner-strong: var(--banner-strong);
+  --color-banner-text: var(--banner-text);
+  --color-danger: var(--danger);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Centres content and keeps the same side spacing on every screen size */
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+
+/* Header */
+.header {
+  @apply sticky top-0 z-10 border-b border-line bg-card/90 backdrop-blur;
+}
+
+.header-inner {
+  @apply container-page flex flex-wrap items-center justify-between gap-3 py-3 sm:py-4;
+}
+
+.logo {
+  @apply flex items-center gap-2 text-xl font-extrabold text-accent sm:text-2xl;
+}
+
+/* Page headings */
+.headings {
+  @apply p-4 text-3xl font-bold sm:text-4xl;
+}
+
+/* Account links */
+.login-links {
+  @apply inline-flex items-center justify-center rounded-lg border border-line bg-card px-3 py-2 text-sm font-medium text-foreground hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-4;
+}
+
+.register-links {
+  @apply inline-flex items-center justify-center rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-white hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-4;
+}
+
+/* Page area */
+.page {
+  @apply container-page py-6 sm:py-8;
+}
+
+/* Welcome banner on the home page */
+.welcome-banner {
+  @apply relative flex flex-col gap-4 overflow-hidden rounded-3xl bg-banner p-5 text-banner-text sm:flex-row sm:items-center sm:justify-between sm:p-6 lg:max-w-3xl;
+}
+
+.welcome-title {
+  @apply text-2xl font-extrabold sm:text-3xl;
+}
+
+/* Small on phones (below the text), next to the text from tablet size */
+.welcome-image {
+  @apply h-auto w-40 shrink-0 self-end sm:w-44 sm:self-center lg:w-52;
+}
+
+.welcome-info {
+  @apply flex items-center gap-2 rounded-full bg-card/60 px-3 py-1 text-xs font-medium sm:text-sm;
+}
+
+/* Footer */
+.footer {
+  @apply mt-6 border-t border-line bg-card py-6 text-center text-sm text-muted;
+}
+
+/* ---------- Login and signup pages ---------- */
+
+/* Animations (only used with motion-safe:, so they switch off for people who prefer reduced motion) */
+@theme {
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-drift: drift 14s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.7s ease-out both;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(24px, -18px) scale(1.08); }
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+.auth-page {
+  @apply grid min-h-screen flex-1 bg-background lg:grid-cols-2;
+}
+
+/* Purple welcome panel: large screens only, always exactly one screen high (no scrolling) */
+.auth-side {
+  @apply relative hidden overflow-hidden bg-accent text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:gap-10 lg:px-12 lg:pb-10 lg:pt-24 xl:px-16;
+}
+
+.auth-blob {
+  @apply pointer-events-none absolute rounded-full bg-white/10 motion-safe:animate-drift;
+}
+
+/* Logo pinned to the top left of the purple panel */
+.auth-logo {
+  @apply absolute left-12 top-10 flex items-center gap-2 text-2xl font-extrabold xl:left-16;
+}
+
+.auth-side-title {
+  @apply text-3xl font-extrabold leading-tight motion-safe:animate-fade-up xl:text-4xl;
+}
+
+.auth-feature {
+  @apply flex items-center gap-3 text-sm text-white/90 motion-safe:animate-fade-up;
+}
+
+.auth-feature-icon {
+  @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15;
+}
+
+/* Illustration area: its size follows the screen height, and it hides on very short screens */
+.auth-showcase {
+  @apply relative mx-auto w-fit [@media(max-height:620px)]:hidden;
+}
+
+.auth-illustration {
+  @apply rounded-3xl bg-white p-5 shadow-2xl shadow-black/20 motion-safe:animate-float;
+}
+
+.auth-illustration-img {
+  @apply h-auto w-[min(22rem,38vh)];
+}
+
+/* Small floating "live device" cards */
+.auth-chip {
+  @apply absolute flex items-center gap-3 whitespace-nowrap rounded-2xl bg-white px-3 py-2 text-sm font-semibold text-foreground shadow-xl shadow-black/15 motion-safe:animate-float;
+}
+
+.auth-chip-icon {
+  @apply flex h-8 w-8 items-center justify-center rounded-full;
+}
+
+.auth-chip-toggle {
+  @apply relative ml-1 h-5 w-9 rounded-full bg-accent after:absolute after:right-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white;
+}
+
+/* Form side */
+.auth-main {
+  @apply flex flex-col items-center justify-center px-4 py-8 sm:px-6;
+}
+
+.auth-logo-mobile {
+  @apply mb-8 flex items-center gap-2 text-2xl font-extrabold text-accent lg:hidden;
+}
+
+.auth-card {
+  @apply w-full max-w-md rounded-3xl border border-line bg-card p-6 shadow-xl shadow-accent/5 motion-safe:animate-fade-up sm:p-8;
+}
+
+.auth-title {
+  @apply text-2xl font-extrabold sm:text-3xl;
+}
+
+.auth-subtitle {
+  @apply mt-1 text-sm text-muted;
+}
+
+.auth-form {
+  @apply mt-6 space-y-4;
+}
+
+.auth-label {
+  @apply mb-1.5 block text-sm font-medium;
+}
+
+.auth-input-icon {
+  @apply pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-muted;
+}
+
+/* text-base (16px) stops phones from zooming in when the field is tapped */
+.auth-input {
+  @apply w-full rounded-xl border border-line bg-background py-3 pl-11 pr-4 text-base outline-none transition placeholder:text-muted/60 focus:border-accent focus:bg-card focus:ring-4 focus:ring-accent/15;
+}
+
+.auth-button {
+  @apply mt-2 w-full cursor-pointer rounded-xl bg-accent py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:translate-y-0 disabled:opacity-60;
+}
+
+.auth-switch {
+  @apply mt-6 text-center text-sm text-muted;
+}
+
+.auth-link {
+  @apply font-semibold text-accent hover:underline;
+}
+
+/* ---------- Error messages (form validation and server errors) ---------- */
+
+.error-message {
+  @apply mt-1.5 flex items-start gap-1.5 text-left text-sm font-medium text-danger motion-safe:animate-fade-up;
 }
