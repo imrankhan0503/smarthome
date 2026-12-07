@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { CloudSun, Thermometer } from "lucide-react";
 import { createClient } from "@/lib/supabase/serverClient";
+import { getRooms } from "@/lib/supabase/queries";
 
 export default async function Home() {
   const supabase = await createClient();
@@ -19,7 +20,11 @@ export default async function Home() {
       .single();
     username = profile?.username ?? null;
   }
+
+   const {data: rooms} = await getRooms(supabase)
+
   return (
+    <>
     <div className="page">
       <section className="welcome-banner" aria-labelledby="welcome-title">
         <div className="space-y-3">
@@ -51,6 +56,14 @@ export default async function Home() {
           className="welcome-image"
         />
       </section>
+      <ul className="mt-6 space-y-2">
+        {rooms?.map((room) => (
+          <li key={room.id}>
+            {room.name} ({room.devices.length} devices )
+          </li>
+        ))}
+      </ul>
     </div>
+    </>
   );
 }
