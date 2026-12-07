@@ -8,7 +8,7 @@ const AccountList = async() => {
 
     const supabase = await createClient()
 
-    const {data: {user}, error } = await supabase.auth.getUser()
+    const {data: {user} } = await supabase.auth.getUser()
 
     return (
         <div aria-label="Account" className="flex gap-3">

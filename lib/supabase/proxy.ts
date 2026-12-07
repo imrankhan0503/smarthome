@@ -28,5 +28,21 @@ export const updateSession = async(request: NextRequest) => {
 
     const {data: {user}, error} = await supabase.auth.getUser()
 
+    const path = request.nextUrl.pathname
+    const isAuthPage = path.startsWith("/auth")
+
+    if(!user && !isAuthPage) {
+        const url = request.nextUrl.clone()
+        url.pathname = "/auth/login"
+        return NextResponse.redirect(url)
+    }
+
+    if(user && isAuthPage) {
+        const url = request.nextUrl.clone()
+        url.pathname = "/"
+        return NextResponse.redirect(url)
+    }
+
+
     return supabaseResponse
 }
