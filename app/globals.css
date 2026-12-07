@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Reset inside Tailwind's base layer, so Tailwind margin classes (mt-6, space-y-4...) still work */
+
 @layer base {
   * {
     box-sizing: border-box;
@@ -23,7 +23,7 @@
   --danger: #dc2626;
 }
 
-/* Makes the colours available as Tailwind classes, e.g. bg-card, text-accent */
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -45,7 +45,7 @@ body {
   color: var(--foreground);
 }
 
-/* Centres content and keeps the same side spacing on every screen size */
+
 @utility container-page {
   @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
 }
@@ -94,7 +94,7 @@ body {
   @apply text-2xl font-extrabold sm:text-3xl;
 }
 
-/* Small on phones (below the text), next to the text from tablet size */
+/* Responsive */
 .welcome-image {
   @apply h-auto w-40 shrink-0 self-end sm:w-44 sm:self-center lg:w-52;
 }
@@ -110,7 +110,6 @@ body {
 
 /* ---------- Login and signup pages ---------- */
 
-/* Animations (only used with motion-safe:, so they switch off for people who prefer reduced motion) */
 @theme {
   --animate-float: float 6s ease-in-out infinite;
   --animate-drift: drift 14s ease-in-out infinite;
@@ -136,7 +135,7 @@ body {
   @apply grid min-h-screen flex-1 bg-background lg:grid-cols-2;
 }
 
-/* Purple welcome panel: large screens only, always exactly one screen high (no scrolling) */
+
 .auth-side {
   @apply relative hidden overflow-hidden bg-accent text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:gap-10 lg:px-12 lg:pb-10 lg:pt-24 xl:px-16;
 }
@@ -145,7 +144,7 @@ body {
   @apply pointer-events-none absolute rounded-full bg-white/10 motion-safe:animate-drift;
 }
 
-/* Logo pinned to the top left of the purple panel */
+
 .auth-logo {
   @apply absolute left-12 top-10 flex items-center gap-2 text-2xl font-extrabold xl:left-16;
 }
@@ -162,7 +161,7 @@ body {
   @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15;
 }
 
-/* Illustration area: its size follows the screen height, and it hides on very short screens */
+
 .auth-showcase {
   @apply relative mx-auto w-fit [@media(max-height:620px)]:hidden;
 }
@@ -175,7 +174,7 @@ body {
   @apply h-auto w-[min(22rem,38vh)];
 }
 
-/* Small floating "live device" cards */
+
 .auth-chip {
   @apply absolute flex items-center gap-3 whitespace-nowrap rounded-2xl bg-white px-3 py-2 text-sm font-semibold text-foreground shadow-xl shadow-black/15 motion-safe:animate-float;
 }
@@ -221,7 +220,7 @@ body {
   @apply pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-muted;
 }
 
-/* text-base (16px) stops phones from zooming in when the field is tapped */
+
 .auth-input {
   @apply w-full rounded-xl border border-line bg-background py-3 pl-11 pr-4 text-base outline-none transition placeholder:text-muted/60 focus:border-accent focus:bg-card focus:ring-4 focus:ring-accent/15;
 }
@@ -238,45 +237,37 @@ body {
   @apply font-semibold text-accent hover:underline;
 }
 
-/* ---------- Error messages (form validation and server errors) ---------- */
-
+/* Error messages */
 .error-message {
   @apply mt-1.5 flex items-start gap-1.5 text-left text-sm font-medium text-danger motion-safe:animate-fade-up;
 }
 
-/* ---------- Dashboard: rooms and device cards ---------- */
+/* Dashboard: rooms and device cards */
 
-/* Space between the banner and the rooms */
 .rooms {
   @apply mt-8 space-y-8;
 }
 
-/* Section heading, e.g. "My home" */
 .section-title {
   @apply text-xl font-extrabold sm:text-2xl;
 }
 
-/* Room name above each group of cards, e.g. "Living room" */
 .room-title {
   @apply mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-muted;
 }
 
-/* Cards in a grid: 2 per row on phones, 3 on tablets, 4 on desktop */
 .device-grid {
   @apply grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4;
 }
 
-/* One device card (white, rounded, lifts a little on hover) */
 .device-card {
   @apply flex min-h-32 flex-col justify-between gap-3 rounded-2xl border border-line bg-card p-4 text-foreground transition duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/10;
 }
 
-/* Active device (light on, door locked ...): purple like the active card in the design */
 .device-card-active {
   @apply border-accent bg-accent text-white shadow-lg shadow-accent/25;
 }
 
-/* Round icon at the top of the card */
 .device-icon {
   @apply flex h-10 w-10 items-center justify-center rounded-full bg-accent-soft text-accent;
 }
@@ -289,7 +280,6 @@ body {
   @apply text-sm font-semibold leading-tight;
 }
 
-/* Small status text under the name, e.g. "On · 80%" */
 .device-status {
   @apply mt-0.5 text-xs text-muted;
 }
