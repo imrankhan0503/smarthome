@@ -1,7 +1,6 @@
 import { LogOut } from "@/actions/logout-action"
 import { createClient } from "@/lib/supabase/serverClient"
 import Link from "next/link"
-// Renamed to LogOutIcon so it does not clash with the LogOut server action
 import { LogOut as LogOutIcon } from "lucide-react"
 
 

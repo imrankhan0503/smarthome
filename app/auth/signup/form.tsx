@@ -15,13 +15,13 @@ const SignupForm = () => {
         resolver: zodResolver(signUpSchemas)
     })
 
-    const {mutate, error} = useMutation({
+    const {mutate, error, isPending} = useMutation({
         mutationFn: SignUp
     })
 
     return (
         
-        <form onSubmit={handleSubmit((value) => mutate(value))} className="auth-form">
+        <form onSubmit={handleSubmit((value) => mutate(value))} className="auth-form" noValidate>
             <div>
                 <label htmlFor="username" className="auth-label">Username</label>
                 <div className="relative">
@@ -55,7 +55,9 @@ const SignupForm = () => {
                 </p>
             </div>
 
-            <button type="submit" className="auth-button">Create account</button>
+            <button type="submit" className="auth-button" disabled={isPending}>
+                {isPending ? "Creating account..." : "Create account"}
+            </button>
             {error && <ErrorMessage error={error.message} />}
         </form>
     )

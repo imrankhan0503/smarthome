@@ -9,5 +9,6 @@ export const LogOut = async() => {
 
     await supabase.auth.signOut()
   
-     redirect("/")
+     redirect("/auth/login")
+     
 }

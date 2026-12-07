@@ -6,7 +6,7 @@ import { logInSchemas } from "@/actions/schemas"
 import ErrorMessage from "@/components/ErrorMessage"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useMutation } from "@tanstack/react-query"
-import { LockKeyhole, Mail, User } from "lucide-react"
+import { LockKeyhole, Mail } from "lucide-react"
 import { useForm } from "react-hook-form"
 
 const LoginForm = () => {
@@ -15,13 +15,13 @@ const LoginForm = () => {
         resolver: zodResolver(logInSchemas)
     })
 
-    const {mutate, error} = useMutation({
+    const {mutate, error, isPending} = useMutation({
         mutationFn: LogIn
     })
 
     return (
         
-        <form onSubmit={handleSubmit((value) => mutate(value))} className="auth-form">
+        <form onSubmit={handleSubmit((value) => mutate(value))} className="auth-form" noValidate>
             <div>
                 <label htmlFor="email" className="auth-label">Email</label>
                 <div className="relative">
@@ -44,7 +44,9 @@ const LoginForm = () => {
                 </p>
             </div>
 
-            <button type="submit" className="auth-button">Log in</button>
+            <button type="submit" className="auth-button" disabled={isPending}>
+                {isPending ? "Logging in..." : "Log in"}
+            </button>
             {error && <ErrorMessage error={error.message}/>}
         </form>
     )

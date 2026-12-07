@@ -9,9 +9,11 @@ import { redirect } from "next/navigation";
 
 export const LogIn = async(userdata: z.infer<typeof logInSchemas>) => {
 
-    const supabase = await createClient()
 
-    const {data, error} = await supabase.auth.signInWithPassword(userdata)
+    const credentials = logInSchemas.parse(userdata)
+     const supabase = await createClient()
+
+     const { error } = await supabase.auth.signInWithPassword(credentials)
 
     if(error) throw error
 
