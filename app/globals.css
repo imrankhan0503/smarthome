@@ -243,3 +243,57 @@ body {
 .error-message {
   @apply mt-1.5 flex items-start gap-1.5 text-left text-sm font-medium text-danger motion-safe:animate-fade-up;
 }
+
+/* ---------- Dashboard: rooms and device cards ---------- */
+
+/* Space between the banner and the rooms */
+.rooms {
+  @apply mt-8 space-y-8;
+}
+
+/* Section heading, e.g. "My home" */
+.section-title {
+  @apply text-xl font-extrabold sm:text-2xl;
+}
+
+/* Room name above each group of cards, e.g. "Living room" */
+.room-title {
+  @apply mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-muted;
+}
+
+/* Cards in a grid: 2 per row on phones, 3 on tablets, 4 on desktop */
+.device-grid {
+  @apply grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4;
+}
+
+/* One device card (white, rounded, lifts a little on hover) */
+.device-card {
+  @apply flex min-h-32 flex-col justify-between gap-3 rounded-2xl border border-line bg-card p-4 text-foreground transition duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/10;
+}
+
+/* Active device (light on, door locked ...): purple like the active card in the design */
+.device-card-active {
+  @apply border-accent bg-accent text-white shadow-lg shadow-accent/25;
+}
+
+/* Round icon at the top of the card */
+.device-icon {
+  @apply flex h-10 w-10 items-center justify-center rounded-full bg-accent-soft text-accent;
+}
+
+.device-card-active .device-icon {
+  @apply bg-white/20 text-white;
+}
+
+.device-name {
+  @apply text-sm font-semibold leading-tight;
+}
+
+/* Small status text under the name, e.g. "On · 80%" */
+.device-status {
+  @apply mt-0.5 text-xs text-muted;
+}
+
+.device-card-active .device-status {
+  @apply text-white/80;
+}

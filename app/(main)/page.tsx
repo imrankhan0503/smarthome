@@ -2,6 +2,7 @@ import Image from "next/image";
 import { CloudSun, Thermometer } from "lucide-react";
 import { createClient } from "@/lib/supabase/serverClient";
 import { getRooms } from "@/lib/supabase/queries";
+import DeviceCard from "@/components/DeviceCard";
 
 export default async function Home() {
   const supabase = await createClient();
@@ -21,49 +22,57 @@ export default async function Home() {
     username = profile?.username ?? null;
   }
 
-   const {data: rooms} = await getRooms(supabase)
+  const { data: rooms } = await getRooms(supabase);
 
   return (
     <>
-    <div className="page">
-      <section className="welcome-banner" aria-labelledby="welcome-title">
-        <div className="space-y-3">
-          <h1 id="welcome-title" className="welcome-title">
-            {username ? `Hello, ${username}!` : "Hello, welcome home!"}
-          </h1>
-          <p className="max-w-sm text-sm">
-            Control and monitor your smart home from one place.
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <span className="welcome-info">
-              <Thermometer className="h-4 w-4" aria-hidden="true" />
-              +3°C outdoor temperature
-            </span>
-            <span className="welcome-info">
-              <CloudSun className="h-4 w-4" aria-hidden="true" />
-              Cloudy weather
-            </span>
+      <div className="page">
+        <section className="welcome-banner" aria-labelledby="welcome-title">
+          <div className="space-y-3">
+            <h1 id="welcome-title" className="welcome-title">
+              {username ? `Hello, ${username}!` : "Hello, welcome home!"}
+            </h1>
+            <p className="max-w-sm text-sm">
+              Control and monitor your smart home from one place.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <span className="welcome-info">
+                <Thermometer className="h-4 w-4" aria-hidden="true" />
+                +3°C outdoor temperature
+              </span>
+              <span className="welcome-info">
+                <CloudSun className="h-4 w-4" aria-hidden="true" />
+                Cloudy weather
+              </span>
+            </div>
           </div>
-        </div>
 
-        <Image
-          src="/welcome.svg"
-          alt=""
-          width={960}
-          height={749}
-          loading="eager"
-          unoptimized
-          className="welcome-image"
-        />
-      </section>
-      <ul className="mt-6 space-y-2">
-        {rooms?.map((room) => (
-          <li key={room.id}>
-            {room.name} ({room.devices.length} devices )
-          </li>
-        ))}
-      </ul>
-    </div>
+          <Image
+            src="/welcome.svg"
+            alt=""
+            width={960}
+            height={749}
+            loading="eager"
+            unoptimized
+            className="welcome-image"
+          />
+        </section>
+        <div className="rooms">
+          <h2 className="section-title">My home</h2>
+
+          {rooms?.map((room) => (
+            <section key={room.id}>
+              <h3 className="room-title">{room.name}</h3>
+
+              <div className="device-grid">
+                {room.devices.map((device) => (
+                  <DeviceCard key={device.id} device={device} />
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
     </>
   );
 }
