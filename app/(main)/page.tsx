@@ -3,6 +3,7 @@ import { CloudSun, Thermometer } from "lucide-react";
 import { createClient } from "@/lib/supabase/serverClient";
 import { getRooms } from "@/lib/supabase/queries";
 import DeviceCard from "@/components/DeviceCard";
+import ThermostatCard from "@/components/ThermostatCard";
 
 export default async function Home() {
   const supabase = await createClient();
@@ -65,7 +66,10 @@ export default async function Home() {
               <h3 className="room-title">{room.name}</h3>
 
               <div className="device-grid">
-                {room.devices.map((device) => (
+                {room.devices.map((device) =>
+                  device.type === "thermostat" ? (
+                    <ThermostatCard key={device.id} device={device} /> 
+                    ) : (
                   <DeviceCard key={device.id} device={device} />
                 ))}
               </div>

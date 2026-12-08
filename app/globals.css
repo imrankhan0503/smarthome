@@ -287,3 +287,20 @@ body {
 .device-card-active .device-status {
   @apply text-white/80;
 }
+
+/* Thermostat card */
+.thermostat-current {
+  @apply text-2xl font-extrabold leading-none;
+}
+
+.thermostat-controls {
+  @apply mt-2 flex items-center justify-between gap-2;
+}
+
+.thermostat-button {
+  @apply flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-accent-soft text-accent transition hover:bg-accent hover:text-white disabled:cursor-not-allowed disabled:opacity-40;
+}
+
+.device-card-active .thermostat-button {
+  @apply bg-white/20 text-white hover:bg-white hover:text-accent;
+}
