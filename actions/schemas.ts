@@ -16,3 +16,9 @@ export const toggleDeviceSchema = z.object({
     id: z.uuid("Invalid device id"),
     isOn: z.boolean()
 })
+
+export const toggleLockSchema = z.object({
+    id: z.uuid("invalid device id"),
+    isLocked: z.boolean()
+    
+})

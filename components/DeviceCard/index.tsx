@@ -1,6 +1,7 @@
 "use client";
 
 import { ToggleDevices } from "@/actions/toggle-device-action";
+import { ToggleLock } from "@/actions/toggle-lock-action";
 import type { GetRoomsType } from "@/lib/supabase/queries";
 import { useMutation } from "@tanstack/react-query";
 import {
@@ -69,6 +70,11 @@ const DeviceCard = ({ device }: { device: Device }) => {
     onError: (error) => toast.error(error.message),
   });
 
+  const lockMutation = useMutation({
+    mutationFn: ToggleLock,
+    onError: (error) => toast.error(error.message)
+  })
+
   const className = `device-card ${isActive ? "device-card-active" : ""}`;
 
   const content = (
@@ -83,18 +89,29 @@ const DeviceCard = ({ device }: { device: Device }) => {
     </>
   );
 
-  if (device.type !== "light") {
-    return <div className={className}>{content}</div>;
+  if (device.type !== "light" && device.type !== "lock") {
+    return <div className={className}>{content}</div>
   }
+
+  const isLock = device.type === "lock"
+
+    const handleClick = () => {
+        if(isLock){
+            lockMutation.mutate({id: device.id, isLocked: !device.is_locked})
+        }
+        else{
+            mutate({id: device.id, isOn: !device.is_on})
+        }
+    }
 
   return (
     <>
       <button
         type="button"
         className={`${className} cursor-pointer`}
-        onClick={() => mutate({ id: device.id, isOn: !device.is_on })}
-        disabled={isPending}
-        aria-pressed={device.is_on}
+        onClick={handleClick}
+        disabled={isPending || lockMutation.isPending}
+        aria-pressed={isActive}
       >
         {content}
       </button>
