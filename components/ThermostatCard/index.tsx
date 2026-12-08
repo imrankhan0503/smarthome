@@ -2,9 +2,11 @@
 
 
 import { SetTemperature } from "@/actions/set-temperature-action"
+import { StepTemperature } from "@/actions/step-temperature-action"
 import { GetRoomsType } from "@/lib/supabase/queries"
 import { useMutation } from "@tanstack/react-query"
 import { Minus, Plus, Thermometer } from "lucide-react"
+import { useEffect } from "react"
 import { toast } from "sonner"
 
 type Device = GetRoomsType [number]["devices"][number]
@@ -21,6 +23,23 @@ const ThermostatCard = ({device} : {device : Device}) => {
         mutationFn: SetTemperature,
         onError: (error) => toast.error(error.message)
     })
+
+    const current = device.current_temp
+    useEffect(() => {
+        if(current === null || current === target) return
+        const timer = setTimeout( () => {
+            StepTemperature({id: device.id}).catch((error) => {
+                // Not shown to the user: the next step will try again in 3 seconds
+                console.error("Temperature step failed", error)
+
+            })
+        }, 3000)
+
+        return () => {
+            clearTimeout(timer)
+        }
+    }, [device.id, current, target])
+       
 
     const changeTemp = (amount: number) => {
         const newTemp = Math.min(MAX_TEMP, Math.max(MIN_TEMP, target + amount))

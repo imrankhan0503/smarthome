@@ -27,3 +27,7 @@ export const setTemperatureSchema = z.object({
                .min(15, "The lowest temperature is 15°C")
                .max(28, "The highest temperature is 28°C"),
 })
+
+export const stepTemperatureSchema = z.object({
+    id: z.uuid("Invalid device id")
+})
