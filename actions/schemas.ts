@@ -11,3 +11,8 @@ export const logInSchemas = z.object({
     email: z.email("Enter correct email"),
     password: z.string().min(6, "Password must be at least six characters")
 })
+
+export const toggleDeviceSchema = z.object({
+    id: z.uuid("Invalid device id"),
+    isOn: z.boolean()
+})
