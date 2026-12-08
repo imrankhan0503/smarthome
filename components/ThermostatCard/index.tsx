@@ -33,7 +33,7 @@ const ThermostatCard = ({device} : {device : Device}) => {
                 console.error("Temperature step failed", error)
 
             })
-        }, 3000)
+        }, 1000)
 
         return () => {
             clearTimeout(timer)

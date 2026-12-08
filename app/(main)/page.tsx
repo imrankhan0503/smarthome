@@ -4,8 +4,9 @@ import { createClient } from "@/lib/supabase/serverClient";
 import { getRooms } from "@/lib/supabase/queries";
 import DeviceCard from "@/components/DeviceCard";
 import ThermostatCard from "@/components/ThermostatCard";
+import RoomFilter from "@/components/RoomFilter";
 
-export default async function Home() {
+export default async function Home({searchParams}: PageProps<"/">) {
   const supabase = await createClient();
 
   const {
@@ -24,6 +25,14 @@ export default async function Home() {
   }
 
   const { data: rooms } = await getRooms(supabase);
+
+  const { room } = await searchParams
+  const selectedRoom = typeof room === "string" ? room : undefined
+  const visibleRooms = selectedRoom
+  
+    ? rooms?.filter((r) => r.id === selectedRoom)
+    : rooms
+
 
   return (
     <>
@@ -59,9 +68,11 @@ export default async function Home() {
           />
         </section>
         <div className="rooms">
+          <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="section-title">My home</h2>
-
-          {rooms?.map((room) => (
+          <RoomFilter rooms={rooms ?? []} selectedRoom={selectedRoom} />
+         </div>
+          {visibleRooms?.map((room) => (
             <section key={room.id}>
               <h3 className="room-title">{room.name}</h3>
 
