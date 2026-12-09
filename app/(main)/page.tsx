@@ -70,8 +70,13 @@ export default async function Home({searchParams}: PageProps<"/">) {
         <div className="rooms">
           <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="section-title">My home</h2>
-          <RoomFilter rooms={rooms ?? []} selectedRoom={selectedRoom} />
-         </div>
+          <RoomFilter  rooms={rooms ?? []} selectedRoom={selectedRoom}/>
+          </div>
+          {visibleRooms?.length === 0 || !visibleRooms ? (
+                <p className="empty-state">No devices found. Choose another room or show all rooms.</p>
+          ) : null}
+          
+         
           {visibleRooms?.map((room) => (
             <section key={room.id}>
               <h3 className="room-title">{room.name}</h3>
