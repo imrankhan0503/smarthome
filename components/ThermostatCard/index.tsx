@@ -29,7 +29,7 @@ const ThermostatCard = ({device} : {device : Device}) => {
         if(current === null || current === target) return
         const timer = setTimeout( () => {
             StepTemperature({id: device.id}).catch((error) => {
-                // Not shown to the user: the next step will try again in 3 seconds
+                // Not shown to the user: the next step will try again in 1 second
                 console.error("Temperature step failed", error)
 
             })
