@@ -1,10 +1,12 @@
 import Image from "next/image";
-import { CloudSun, Thermometer } from "lucide-react";
+import { Thermometer } from "lucide-react";
 import { createClient } from "@/lib/supabase/serverClient";
 import { getRooms } from "@/lib/supabase/queries";
 import DeviceCard from "@/components/DeviceCard";
 import ThermostatCard from "@/components/ThermostatCard";
 import RoomFilter from "@/components/RoomFilter";
+import { getWeather } from "@/lib/weather";
+import WeatherIcon from "@/components/WeatherIcon";
 
 export default async function Home({searchParams}: PageProps<"/">) {
   const supabase = await createClient();
@@ -26,6 +28,8 @@ export default async function Home({searchParams}: PageProps<"/">) {
 
   const { data: rooms } = await getRooms(supabase);
 
+  const weather = await getWeather()
+
   const { room } = await searchParams
   const selectedRoom = typeof room === "string" ? room : undefined
   const visibleRooms = selectedRoom
@@ -43,18 +47,21 @@ export default async function Home({searchParams}: PageProps<"/">) {
               {username ? `Hello, ${username}!` : "Hello, welcome home!"}
             </h1>
             <p className="max-w-sm text-sm">
-              Control and monitor your smart home from one place.
+              {weather?.airQuality ? `Welcome home! The air quality is ${weather.airQuality}.`
+                                   : "Control and monitor your smart home from one place."}
             </p>
+            {weather && (
             <div className="flex flex-wrap gap-2">
               <span className="welcome-info">
                 <Thermometer className="h-4 w-4" aria-hidden="true" />
-                +3°C outdoor temperature
+                {weather?.temperature}°C outdoor temperature
               </span>
               <span className="welcome-info">
-                <CloudSun className="h-4 w-4" aria-hidden="true" />
-                Cloudy weather
+                <WeatherIcon code={weather.code} />
+                {weather.description}
               </span>
             </div>
+            )}
           </div>
 
           <Image
