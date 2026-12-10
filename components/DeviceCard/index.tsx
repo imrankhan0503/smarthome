@@ -25,6 +25,7 @@ const getIsActive = (device: Device) => {
 
 // The icon for each device type
 const DeviceIcon = ({ device }: { device: Device }) => {
+  
   const props = { className: "h-5 w-5", "aria-hidden": true };
 
   switch (device.type) {
@@ -62,8 +63,12 @@ const getStatus = (device: Device) => {
   }
 };
 
-const DeviceCard = ({ device }: { device: Device }) => {
-  const isActive = getIsActive(device);
+const DeviceCard = ({ device, motionDetected }: { device: Device, motionDetected: boolean }) => {
+  const isActive = device.type === "motion" ? motionDetected : getIsActive(device)
+
+   const status = device.type === "motion"
+       ? (motionDetected ? "Motion detected" : "No motion")
+       : getStatus(device)
 
   const { mutate, isPending } = useMutation({
     mutationFn: ToggleDevices,
@@ -84,7 +89,7 @@ const DeviceCard = ({ device }: { device: Device }) => {
       </span>
       <span className="block text-left">
         <span className="device-name block">{device.name}</span>
-        <span className="device-status block">{getStatus(device)}</span>
+        <span className="device-status block">{status}</span>
       </span>
     </>
   );

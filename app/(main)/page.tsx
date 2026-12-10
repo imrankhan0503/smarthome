@@ -34,6 +34,9 @@ export default async function Home({searchParams}: PageProps<"/">) {
 
   const lock = rooms?.flatMap((room) => room.devices).find((d) => d.type === "lock")
   const isAway = lock?.is_locked ?? false
+  const devices = rooms?.flatMap((room) => room.devices) ?? []
+  const motionDetected = !isAway || devices.some((d) => d.type === "light" && d.is_on)
+  
  
   const headerList = await headers()
   const latitude = Number(headerList.get("x-vercel-ip-latitude") ?? 59.33)
@@ -106,7 +109,7 @@ export default async function Home({searchParams}: PageProps<"/">) {
                   device.type === "thermostat" ? (
                     <ThermostatCard key={device.id} device={device} /> 
                     ) : (
-                  <DeviceCard key={device.id} device={device} />
+                  <DeviceCard key={device.id} device={device} motionDetected={motionDetected} />
                 ))}
               </div>
             </section>
