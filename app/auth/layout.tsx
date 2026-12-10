@@ -1,11 +1,11 @@
 import Image from "next/image"
 import Link from "next/link"
-import { House, Lightbulb, ShieldCheck, Thermometer, Zap } from "lucide-react"
+import { House, Lightbulb, Thermometer, Lock } from "lucide-react"
 
 const features = [
     { icon: Lightbulb, text: "Control lights and devices in every room" },
-    { icon: Zap, text: "Follow your energy use in real time" },
-    { icon: ShieldCheck, text: "Get alerts when something happens at home" },
+    { icon: Lock, text: "Lock and unlock your front door" },
+    { icon: Thermometer, text: "Set the temperature in every room" },
 ]
 
 // Split screen: purple welcome panel on the left (large screens only), form on the right
@@ -45,7 +45,7 @@ const AuthLayout = ({ children }: { children: React.ReactNode }) => {
                     </ul>
                 </div>
 
-                {/* Illustration "Sweet Home" by unDraw (free licence) with two floating "live device" cards */}
+                
                 <div className="auth-showcase" aria-hidden="true">
                     <div className="auth-illustration">
                         <Image src="/welcome.svg" alt="" width={960} height={749} unoptimized className="auth-illustration-img" />
