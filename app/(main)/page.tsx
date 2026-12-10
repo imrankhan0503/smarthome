@@ -96,9 +96,9 @@ export default async function Home({searchParams}: PageProps<"/">) {
                 <p className="empty-state">No devices found. Choose another room or show all rooms.</p>
           ) : null}
           
-         
+         <div className="room-grid">
           {visibleRooms?.map((room) => (
-            <section key={room.id}>
+            <section key={room.id} className="room-section">
               <h3 className="room-title">{room.name}</h3>
 
               <div className="device-grid">
@@ -110,7 +110,8 @@ export default async function Home({searchParams}: PageProps<"/">) {
                 ))}
               </div>
             </section>
-          ))}
+            
+          ))}</div>
         </div>
       </div>
     </>

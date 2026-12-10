@@ -257,7 +257,7 @@ body {
 }
 
 .device-grid {
-  @apply grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4;
+  @apply grid grid-cols-2 gap-3 sm:gap-4
 }
 
 .device-card {
@@ -339,3 +339,14 @@ body {
 .summary-card-button {
   @apply cursor-pointer transition hover:border-accent hover:shadow-md disabled:opacity-60;
 }
+
+/* Rooms: 1 column on phone/tablet, 2 side by side on desktop */
+.room-grid {
+  @apply grid gap-6 lg:grid-cols-2;
+}
+
+/* Each room as its own soft box */
+.room-section {
+  @apply rounded-3xl border border-line bg-card/60 p-4;
+}
+
