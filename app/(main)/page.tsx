@@ -7,6 +7,7 @@ import ThermostatCard from "@/components/ThermostatCard";
 import RoomFilter from "@/components/RoomFilter";
 import { getWeather } from "@/lib/weather";
 import WeatherIcon from "@/components/WeatherIcon";
+import { headers } from "next/headers";
 
 export default async function Home({searchParams}: PageProps<"/">) {
   const supabase = await createClient();
@@ -27,8 +28,11 @@ export default async function Home({searchParams}: PageProps<"/">) {
   }
 
   const { data: rooms } = await getRooms(supabase);
-
-  const weather = await getWeather()
+ 
+  const headerList = await headers()
+  const latitude = Number(headerList.get("x-vercel-ip-latitude") ?? 59.33)
+  const longitude = Number(headerList.get("x-vercel-ip-longitude") ?? 18.07)
+  const weather = await getWeather(latitude, longitude)
 
   const { room } = await searchParams
   const selectedRoom = typeof room === "string" ? room : undefined

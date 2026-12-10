@@ -1,12 +1,4 @@
 
-
-const LATITUDE= 59.33
-const LONGITUDE =18.07
-
-const WEATHER_URL = `https://api.open-meteo.com/v1/forecast?latitude=${LATITUDE}&longitude=${LONGITUDE}&current=temperature_2m,weather_code`
-const AIR_URL =  `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${LATITUDE}&longitude=${LONGITUDE}&current=european_aqi`
-
-
 type WeatherResponse = {
 
        current: { temperature_2m: number; weather_code: number}
@@ -39,14 +31,17 @@ const getAirQualityText = (aqi: number | null) => {
     return "very poor"
 }
 
-export const getWeather = async() => {
+export const getWeather = async(latitude: number, longitude: number) => {
    
+     const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code`
+    const airUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${latitude}&longitude=${longitude}&current=european_aqi`
+
     try{
         // Both requests at the same time. Next.js caches the answer for 10 minutes
 
         const [weatherRes, airRes] = await Promise.all([
-            fetch(WEATHER_URL, {next: {revalidate: 600} } ),
-            fetch(AIR_URL, {next: {revalidate: 600}} )
+            fetch(weatherUrl, {next: {revalidate: 600} } ),
+            fetch(airUrl, {next: {revalidate: 600}} )
         ])
 
         if(!weatherRes.ok) return null
