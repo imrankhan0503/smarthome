@@ -314,3 +314,28 @@ body {
 .empty-state {
   @apply rounded-2xl border border-dashed border-line bg-card p-8 text-center text-sm text-muted;
 }
+
+/* Summary row under the banner */
+.summary-grid {
+  @apply mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4;
+}
+
+.summary-card {
+  @apply flex items-center gap-3 rounded-2xl border border-line bg-card p-4;
+}
+
+.summary-icon {
+  @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full;
+}
+
+.summary-value {
+  @apply text-lg font-extrabold leading-tight;
+}
+
+.summary-label {
+  @apply text-xs text-muted;
+}
+
+.summary-card-button {
+  @apply cursor-pointer transition hover:border-accent hover:shadow-md disabled:opacity-60;
+}

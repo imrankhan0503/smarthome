@@ -8,6 +8,7 @@ import RoomFilter from "@/components/RoomFilter";
 import { getWeather } from "@/lib/weather";
 import WeatherIcon from "@/components/WeatherIcon";
 import { headers } from "next/headers";
+import SummaryRow from "@/components/SummaryRow";
 
 export default async function Home({searchParams}: PageProps<"/">) {
   const supabase = await createClient();
@@ -28,6 +29,11 @@ export default async function Home({searchParams}: PageProps<"/">) {
   }
 
   const { data: rooms } = await getRooms(supabase);
+
+  // Door locked = nobody home (away), unlocked = someone is home
+
+  const lock = rooms?.flatMap((room) => room.devices).find((d) => d.type === "lock")
+  const isAway = lock?.is_locked ?? false
  
   const headerList = await headers()
   const latitude = Number(headerList.get("x-vercel-ip-latitude") ?? 59.33)
@@ -51,8 +57,10 @@ export default async function Home({searchParams}: PageProps<"/">) {
               {username ? `Hello, ${username}!` : "Hello, welcome home!"}
             </h1>
             <p className="max-w-sm text-sm">
-              {weather?.airQuality ? `Welcome home! The air quality is ${weather.airQuality}.`
-                                   : "Control and monitor your smart home from one place."}
+              {isAway ? "You are away. The home is locked."
+                      : weather?.airQuality ? `Welcome home! The air quality is ${weather.airQuality}.`
+                                   : "Control and monitor your smart home from one place."
+                                   }
             </p>
             {weather && (
             <div className="flex flex-wrap gap-2">
@@ -69,7 +77,7 @@ export default async function Home({searchParams}: PageProps<"/">) {
           </div>
 
           <Image
-            src="/welcome.svg"
+            src={isAway ? "/welcome.svg" : "/welcome-home.svg"}
             alt=""
             width={960}
             height={749}
@@ -78,6 +86,7 @@ export default async function Home({searchParams}: PageProps<"/">) {
             className="welcome-image"
           />
         </section>
+        <SummaryRow rooms = {rooms ?? []} />
         <div className="rooms">
           <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="section-title">My home</h2>
