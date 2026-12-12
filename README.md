@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SmartHome
 
-## Getting Started
+A responsive web dashboard for controlling a simulated smart home. Users sign up, get a ready-made home with four rooms and eight devices, and control lights, heating, the front door lock and a motion sensor from one place.
 
-First, run the development server:
+**Live app:** [add Vercel link]
+**Graduation project:** Frontend Developer (FED25), Futuregames
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Features
+
+- Sign up, log in and log out with protected pages
+- A starter home for every new user (4 rooms, 8 devices), created by a database trigger
+- Turn lights on and off, lock and unlock the front door
+- Thermostats with a target temperature and a simulated room temperature
+- Motion sensor that reacts to activity in the home
+- Room filter with an empty state
+- Live weather and air quality based on the visitor's location
+- Summary row and a home/away banner that follows the door lock
+- Responsive (phone, tablet, desktop) and accessible
+
+## Tech stack
+
+- [Next.js 16](https://nextjs.org) (App Router, server components, server actions)
+- React 19 and TypeScript
+- [Tailwind CSS 4](https://tailwindcss.com)
+- [Supabase](https://supabase.com) (Auth, PostgreSQL, row-level security)
+- Zod, React Hook Form, TanStack Query, Sonner, Lucide icons
+- [Open-Meteo](https://open-meteo.com) weather and air quality API
+- Deployed on [Vercel](https://vercel.com)
+
+## Getting started
+
+1. Clone the repository and install dependencies:
+   ```bash
+   git clone https://github.com/imrankhan0503/smarthome.git
+   cd smarthome
+   npm install
+   ```
+2. Create a `.env.local` file in the project root:
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=your-supabase-url
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+4. Open [http://localhost:3000](http://localhost:3000).
+
+## Project structure
+
+```
+app/          routes: (main) dashboard and auth pages
+actions/      server actions and Zod schemas
+components/   UI components (DeviceCard, ThermostatCard, SummaryRow ...)
+lib/          Supabase clients, queries, types and weather helper
+proxy.ts      route protection
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Notes
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The devices are simulated: each device is a row in the database, and the app changes its state.
+- Locally, the weather uses Stockholm as a fallback location. On Vercel, it uses the visitor's location.
+- Illustration: "Sweet Home" by Katerina Limpitsouni, [unDraw](https://undraw.co).
