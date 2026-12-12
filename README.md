@@ -2,7 +2,7 @@
 
 A responsive web dashboard for controlling a simulated smart home. Users sign up, get a ready-made home with four rooms and eight devices, and control lights, heating, the front door lock and a motion sensor from one place.
 
-**Live app:** [add Vercel link]
+**Live app:** [smarthome-gamma-one.vercel.app](https://smarthome-gamma-one.vercel.app)
 **Graduation project:** Frontend Developer (FED25), Futuregames
 
 ## Features
